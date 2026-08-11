@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кейс-задача №4 — Книжный магазин</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>📚 BookShop</h1>
+  <div id="userBox" class="userBox"></div>
+</header>
+
+<!-- ЭКРАН ВХОДА / ВЫБОРА РОЛИ -->
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <h2>Вход</h2>
+    <div class="role-switch">
+      <button class="role-btn active" data-role="user">Я покупатель</button>
+      <button class="role-btn" data-role="admin">Я администратор</button>
+    </div>
+    <form id="loginForm">
+      <input type="text" id="loginName" placeholder="Ваше имя" required>
+      <input type="password" id="adminPassword" class="hidden" placeholder="Пароль администратора">
+      <button type="submit">Войти</button>
+      <p class="error" id="loginError"></p>
+      <p class="hint">Пароль администратора для демо: <b>admin123</b></p>
+    </form>
+  </div>
+</section>
+
+<!-- ИНТЕРФЕЙС ПОЛЬЗОВАТЕЛЯ -->
+<main id="userScreen" class="app-screen hidden">
+  <nav class="nav">
+    <button class="nav-btn active" data-view="catalog">Каталог</button>
+    <button class="nav-btn" data-view="my">Мои книги</button>
+  </nav>
+
+  <section id="view-catalog" class="view">
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="Поиск по названию...">
+      <select id="categoryFilter"><option value="">Все категории</option></select>
+      <select id="sortSelect">
+        <option value="category">По категории</option>
+        <option value="author">По автору</option>
+        <option value="year">По году</option>
+      </select>
+    </div>
+    <div class="books-grid" id="catalogGrid"></div>
+  </section>
+
+  <section id="view-my" class="view hidden">
+    <h2>Мои книги</h2>
+    <div id="reminderBanner"></div>
+    <div class="books-grid" id="myBooksGrid"></div>
+  </section>
+</main>
+
+<!-- ИНТЕРФЕЙС АДМИНИСТРАТОРА -->
+<main id="adminScreen" class="app-screen hidden">
+  <h2>Панель администратора</h2>
+
+  <div id="adminReminders" class="admin-reminders"></div>
+
+  <form id="addBookForm" class="add-book-form">
+    <h3>Добавить книгу</h3>
+    <input type="text" id="newTitle" placeholder="Название" required>
+    <input type="text" id="newAuthor" placeholder="Автор" required>
+    <input type="text" id="newCategory" placeholder="Категория" required>
+    <input type="number" id="newYear" placeholder="Год" required>
+    <input type="number" id="newPrice" placeholder="Цена, ₽" required>
+    <button type="submit">Добавить</button>
+  </form>
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Название</th><th>Автор</th><th>Категория</th><th>Год</th>
+        <th>Цена, ₽</th><th>Статус</th><th>Действия</th>
+      </tr>
+    </thead>
+    <tbody id="adminTableBody"></tbody>
+  </table>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

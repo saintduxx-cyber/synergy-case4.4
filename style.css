@@ -1,0 +1,241 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f2f4f7;
+  color: #1f2933;
+}
+
+.topbar {
+  background: #34495e;
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h1 { margin: 0; font-size: 22px; }
+
+.userBox { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+
+.userBox button {
+  background: #e74c3c;
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
+
+/* --- Login screen --- */
+.login-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.login-card {
+  background: #fff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  width: 320px;
+}
+
+.role-switch { display: flex; margin-bottom: 16px; }
+
+.role-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #eaeef2;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.role-btn.active { background: #16a085; color: #fff; }
+
+#loginForm { display: flex; flex-direction: column; gap: 10px; }
+
+#loginForm input, #loginForm button {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+#loginForm button {
+  background: #16a085;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.error { color: #e74c3c; font-size: 13px; min-height: 16px; margin: 0; }
+.hint { color: #7a8794; font-size: 12px; margin: 4px 0 0; }
+
+/* --- App screen --- */
+.app-screen { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+
+.nav { display: flex; gap: 8px; margin-bottom: 16px; }
+
+.nav-btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #dfe6ee;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.nav-btn.active { background: #16a085; color: #fff; }
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.toolbar input, .toolbar select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.toolbar input { flex: 1; min-width: 180px; }
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.book-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.book-card h3 { margin: 0 0 4px; font-size: 16px; }
+
+.book-meta { font-size: 13px; color: #7a8794; }
+
+.book-price { font-weight: bold; color: #16a085; font-size: 16px; }
+
+.status-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #eaf3fc;
+  color: #2c7be5;
+}
+
+.status-badge.rented { background: #fff3cd; color: #a67c00; }
+.status-badge.sold { background: #fbdcd8; color: #c0392b; }
+
+.book-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+
+.book-actions button, .rent-select {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  background: #16a085;
+  color: #fff;
+}
+
+.book-actions button.secondary { background: #dfe6ee; color: #333; }
+.book-actions select { background: #fff; color: #333; border: 1px solid #ccc; }
+
+.rented-info { font-size: 12px; background: #fff8ec; padding: 6px 8px; border-radius: 6px; }
+.rented-info.warning { background: #fdecea; color: #c0392b; font-weight: bold; }
+
+#reminderBanner .banner, .admin-reminders .banner {
+  background: #fff3cd;
+  border: 1px solid #f0ad4e;
+  color: #8a6416;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+/* --- Admin --- */
+.add-book-form {
+  background: #fff;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.add-book-form h3 { flex-basis: 100%; margin: 0 0 6px; }
+
+.add-book-form input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.add-book-form button {
+  padding: 8px 16px;
+  background: #16a085;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.admin-table th, .admin-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.admin-table th { background: #34495e; color: #fff; }
+
+.admin-table input {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.admin-table button {
+  border: none;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+.admin-table button.save { background: #16a085; color: #fff; }
+.admin-table button.delete { background: #e74c3c; color: #fff; }
